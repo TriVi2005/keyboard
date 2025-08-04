@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kiểm tra bàn phím - phukienmaytinh.vn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(0,0,0,0.5);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .key {
+      width: 50px;
+      height: 50px;
+      margin: 4px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid #27ae60;
+      border-radius: 4px;
+      text-align: center;
+      line-height: 50px;
+      font-size: 14px;
+      cursor: default;
+      transition: all 0.2s ease;
+    }
+    .key.active {
+      background: #27ae60;
+      box-shadow: 0 0 10px #27ae60;
+      transform: scale(1.1);
+    }
+    .note {
+      margin-top:20px;
+      background:#000;
+      padding:15px;
+      font-size:14px;
+      line-height:1.6;
+    }
+    .note strong {
+      color:#0f0;
+    }
+    #reset {
+      margin: 20px auto;
+      display: block;
+      padding: 10px 30px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #reset:hover {
+      background: #1e8449;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="text-align:center; margin-bottom:20px;">KIỂM TRA BÀN PHÍM CƠ</h1>
+    <div class="keyboard" id="keyboard"></div>
+    <button id="reset">Reset</button>
+
+    <div class="note">
+      <p><strong>Hướng dẫn:</strong> Nhấn các phím trên bàn phím thật của bạn. Nếu phím sáng lên tức là hoạt động bình thường. Nhấn <strong>Reset</strong> để xóa trạng thái.</p>
+      <p>Trang này được cung cấp bởi <strong>phukienmaytinh.vn</strong> nhằm giúp bạn kiểm tra tình trạng hoạt động của từng phím.</p>
+    </div>
+  </div>
+  <script>
+    const layout = [
+      ['Esc','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','Del'],
+      ['`','1','2','3','4','5','6','7','8','9','0','-','=','Backspace'],
+      ['Tab','Q','W','E','R','T','Y','U','I','O','P','[',']','\\'],
+      ['Caps','A','S','D','F','G','H','J','K','L',';','\'','Enter'],
+      ['Shift','Z','X','C','V','B','N','M',',','.','/','Shift'],
+      ['Ctrl','Win','Alt','Space','Alt','Win','Menu','Ctrl']
+    ];
+
+    const keyMap = {};
+    const keyboard = document.getElementById('keyboard');
+
+    function renderKeyboard() {
+      layout.forEach(row => {
+        row.forEach(key => {
+          const div = document.createElement('div');
+          div.className = 'key';
+          div.innerText = key;
+          keyboard.appendChild(div);
+
+          const mapKey = key.toLowerCase();
+          keyMap[mapKey] = div;
+
+          // Special case mapping
+          if (key === 'Space') keyMap[' '] = div;
+          if (key === 'Backspace') keyMap['backspace'] = div;
+          if (key === 'Caps') keyMap['capslock'] = div;
+          if (key === 'Ctrl') keyMap['control'] = div;
+          if (key === 'Del') keyMap['delete'] = div;
+          if (key === 'Enter') keyMap['enter'] = div;
+          if (key === 'Shift') keyMap['shift'] = div;
+          if (key === 'Tab') keyMap['tab'] = div;
+          if (key === 'Win') keyMap['meta'] = div;
+        });
+      });
+    }
+
+    function resetKeyboard() {
+      document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
+    }
+
+    function highlightKey(key) {
+      const k = key.toLowerCase();
+      if (keyMap[k]) {
+        keyMap[k].classList.add('active');
+      }
+    }
+
+    window.addEventListener('keydown', e => {
+      highlightKey(e.key);
+    });
+
+    document.getElementById('reset').addEventListener('click', resetKeyboard);
+
+    renderKeyboard();
+  </script>
+</body>
+</html>
